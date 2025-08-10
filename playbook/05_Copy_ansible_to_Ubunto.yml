@@ -1,0 +1,14 @@
+---
+- name: Copy ansible Playbook to Ubuntu
+  hosts: all
+  remote_user: nime
+
+  tasks:
+    - name: Copy ansible playbook from ansible server to ubuntu server
+      copy:
+        src: /etc/ansible/playbook
+        dest: /home/nime/Ansible
+        owner: nime
+        group: nime
+        mode: '0777'
+

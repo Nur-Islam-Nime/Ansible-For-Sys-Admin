@@ -1,0 +1,16 @@
+---
+- name: Copying file to remote server
+  hosts: all
+
+  tasks:
+  - name: Copy file to remote server
+    copy:
+      src: /root/CopyText.txt # file source
+      dest: /tmp/  # Location where to copy
+      owner: nime
+      group: nime
+      mode: 0777
+    # mode: ugo+rwx
+      backup: true   
+
+    

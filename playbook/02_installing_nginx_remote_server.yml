@@ -1,0 +1,16 @@
+---
+- name: Installing Nginx on remote server
+  hosts: all # here will be remote server ip [192.168.0.111]
+
+  tasks:
+  - name: Installing Nginx
+    dnf:
+      name: nginx
+      state: present
+
+  # This task is for starting and enabled Nginx service
+  - name: Starting Nginx service
+    service:
+      name: nginx
+      state: started
+      enabled: true

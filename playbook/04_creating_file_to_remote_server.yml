@@ -1,0 +1,34 @@
+---
+- name: Creating file to remote server
+  hosts: all
+
+  tasks:
+  - name: Create file 
+    file:
+      path: /tmp/newfile.txt # Location to create file
+      state: touch
+      owner: nime
+      group: nime
+      mode: u=rwx,g=rw,o=r
+
+  - name: Adding text on created file
+    copy: # Copy will overwrites
+      content: "Hello World\n"
+      dest: /tmp/newfile.txt
+      owner: nime
+      group: nime
+      mode: u=rwx,g=rw,o=r
+
+  - name: Append some text with existing text
+    lineinfile: # Lineinfile will append text 
+      path: /tmp/newfile.txt
+      line: "This text will be append" 
+
+  - name: Creating a directory
+    file:
+      path: /tmp/newfolder
+      state: directory
+      owner: nime
+      group: nime
+      mode: 0777
+

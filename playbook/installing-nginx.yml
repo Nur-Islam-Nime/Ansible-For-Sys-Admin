@@ -1,0 +1,16 @@
+---
+- name: Installing App
+  hosts: all
+
+  tasks: 
+  - name: Installing Nginx on remote server
+    dnf:
+      name: nginx
+      state: present
+
+  - name: Started the nginx service and enable
+    service:
+      name: nginx
+      state: started
+      enabled: true
+
